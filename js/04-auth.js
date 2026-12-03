@@ -334,6 +334,7 @@ async function afterLogin(user){
   }
   await loadSections();
   await loadSettings();
+  await loadExtras();
   data = await loadData();
   navStack = [{view:'homeView'}];
   applyView();

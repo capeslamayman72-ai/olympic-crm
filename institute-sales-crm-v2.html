@@ -99,6 +99,8 @@
     <button class="quick-btn" id="goPointsBtn2"><span class="qi">🏆</span>لوحة الترتيب<br><span style="font-weight:500;color:var(--muted);font-size:11px;">النقاط والبونص</span></button>
     <button class="quick-btn" id="goBookingsBtn"><span class="qi">🧾</span>الحجوزات<br><span style="font-weight:500;color:var(--muted);font-size:11px;">الأسماء والمبالغ</span></button>
     <button class="quick-btn" id="goReportBtn"><span class="qi">📈</span>تقرير الأداء<br><span style="font-weight:500;color:var(--muted);font-size:11px;">مكالمات ورسائل وبونص</span></button>
+    <button class="quick-btn" id="goTrainingBtn"><span class="qi">🎓</span>تدريب السيلز<br><span style="font-weight:500;color:var(--muted);font-size:11px;">الأسئلة وإجاباتها</span></button>
+    <button class="quick-btn" id="goScheduleBtn"><span class="qi">📅</span>مواعيد الدورات<br><span style="font-weight:500;color:var(--muted);font-size:11px;">الدفعات الجاية</span></button>
   </div>
   <div class="home-hint">اختر القسم عشان تشوف قائمة المتقدمين وتتابع معاهم</div>
   <div class="grid" id="secGrid"></div>
@@ -269,6 +271,38 @@
 </div>
 
 <!-- ============ لوحة النقاط والبونص ============ -->
+<div id="trainingView" style="display:none;">
+  <div class="toolbar">
+    <div class="search-row">
+      <input class="search-box" id="trainingSearch" placeholder="ابحث في الأسئلة والإجابات...">
+    </div>
+    <div class="filter-row" id="trainingFilterRow"></div>
+  </div>
+  <div class="list-wrap">
+    <button class="btn btn-primary" id="trainingAddBtn" style="display:none;width:100%;margin-bottom:12px;">＋ إضافة سؤال</button>
+    <div class="stats-total" id="trainingCount"></div>
+    <div id="trainingList"></div>
+  </div>
+</div>
+
+<div id="scheduleView" style="display:none;">
+  <div class="toolbar">
+    <div class="period-row" id="schedChips">
+      <button class="chip" data-r="month">الشهر ده</button>
+      <button class="chip" data-r="next">الشهر الجاي</button>
+      <button class="chip active" data-r="two">الشهرين الجايين</button>
+      <button class="chip" data-r="all">كل الجاي</button>
+      <button class="chip" data-r="past">اللي فات</button>
+    </div>
+    <select class="field-input" id="schedSecFilter" style="margin-bottom:10px;"></select>
+  </div>
+  <div class="list-wrap">
+    <button class="btn btn-primary" id="schedAddBtn" style="display:none;width:100%;margin-bottom:12px;">＋ إضافة ميعاد</button>
+    <div class="stats-total" id="schedCount"></div>
+    <div id="schedList"></div>
+  </div>
+</div>
+
 <div id="pointsView" style="display:none;">
   <div class="toolbar">
     <div class="period-row" id="pointsPeriodRow">
@@ -557,6 +591,54 @@
   </div>
 </div>
 
+<!-- سؤال تدريب — للمالك -->
+<div class="overlay" id="trainingOverlay">
+  <div class="sheet" style="max-width:480px;">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="trSheetTitle">إضافة سؤال جديد</div>
+    <div class="field-label">السؤال (زي ما المتقدم بيقوله)</div>
+    <input class="field-input" id="trQInput" placeholder="مثال: الشهادة معتمدة؟">
+    <div class="field-label">الإجابة اللي السيلز يقولها</div>
+    <textarea class="field-input" id="trAInput" rows="6" placeholder="اكتب الإجابة كاملة..."></textarea>
+    <div class="field-label">الدورة</div>
+    <select class="field-input" id="trSecInput"></select>
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" id="trCancelBtn">إلغاء</button>
+      <button class="btn btn-danger" id="trDeleteBtn" style="display:none;">حذف</button>
+      <button class="btn btn-primary" id="trSaveBtn">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ميعاد دفعة — للمالك -->
+<div class="overlay" id="scheduleOverlay">
+  <div class="sheet" style="max-width:480px;">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="scSheetTitle">إضافة ميعاد دفعة جديدة</div>
+    <div class="field-label">الدورة</div>
+    <select class="field-input" id="scSecInput"></select>
+    <div style="display:flex;gap:10px;">
+      <div style="flex:1;"><div class="field-label">تاريخ البداية</div><input type="date" class="field-input" id="scStartInput"></div>
+      <div style="flex:1;"><div class="field-label">تاريخ النهاية (اختياري)</div><input type="date" class="field-input" id="scEndInput"></div>
+    </div>
+    <div class="field-label">الأيام</div>
+    <input class="field-input" id="scDaysInput" placeholder="مثال: السبت والتلات">
+    <div class="field-label">المعاد</div>
+    <input class="field-input" id="scTimeInput" placeholder="مثال: من 6 لـ 9 مساءً">
+    <div class="field-label">المكان</div>
+    <input class="field-input" id="scPlaceInput" placeholder="مثال: فرع مدينة نصر / أونلاين">
+    <div class="field-label">السعر</div>
+    <input class="field-input" id="scPriceInput" placeholder="مثال: 3500 جنيه">
+    <div class="field-label">ملاحظات</div>
+    <textarea class="field-input" id="scNotesInput" rows="3" placeholder="عروض، أماكن متبقية، شروط..."></textarea>
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" id="scCancelBtn">إلغاء</button>
+      <button class="btn btn-danger" id="scDeleteBtn" style="display:none;">حذف</button>
+      <button class="btn btn-primary" id="scSaveBtn">حفظ</button>
+    </div>
+  </div>
+</div>
+
 <div id="celebrate">
   <div class="celebrate-card">
     <div class="celebrate-emoji">🏆</div>
@@ -661,6 +743,7 @@
 <script src="js/13-reports-bookings.js"></script>
 <script src="js/14-session-chat.js"></script>
 <script src="js/15-backup-refresh.js"></script>
-<script src="js/16-events-init.js"></script>
+<script src="js/16-training-schedule.js"></script>
+<script src="js/17-events-init.js"></script>
 </body>
 </html>

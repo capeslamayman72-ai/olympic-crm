@@ -66,6 +66,7 @@ async function refresh(){
   }
   await loadSections();
   await loadSettings();
+  await loadExtras();
   if(Store.isCloud()) accounts = await loadAccounts();
   $('storageNote').textContent = Store.label();
   $('storageDot').className = 'dot' + (Store.isShared() ? '' : ' warn');
@@ -76,6 +77,8 @@ async function refresh(){
   else if(v === 'ownerView' && cloudAuthActive()) renderCloudAccounts();
   else if(v === 'exportView') renderExport();
   else if(v === 'activityView') renderActivity();
+  else if(v === 'trainingView'){ renderTrainingFilters(); renderTraining(); }
+  else if(v === 'scheduleView') renderSchedule();
   else if(v === 'sectionView') renderLeads();
   else if(v === 'homeView') renderHome();
   lastSyncAt = Date.now();

@@ -1,5 +1,5 @@
 /* ================= NAVIGATION ================= */
-const VIEW_IDS = ['homeView','sectionView','statsView','activityView','exportView','importView','ownerView','pointsView','chatView','bookingsView','reportView'];
+const VIEW_IDS = ['homeView','sectionView','statsView','activityView','exportView','importView','ownerView','pointsView','chatView','bookingsView','reportView','trainingView','scheduleView'];
 function pushView(entry){ navStack.push(entry); applyView(); }
 function popView(){ if(navStack.length > 1){ navStack.pop(); applyView(); } }
 function currentEntry(){ return navStack[navStack.length-1] || {view:'homeView'}; }
@@ -78,6 +78,15 @@ function applyView(){
     $('setCurrency').value   = settings.currency || 'جنيه';
     renderResetInfo();
     renderSalesAccounts();
+  }
+
+  if(e.view === 'trainingView'){
+    title = 'تدريب السيلز'; sub = 'الأسئلة اللي المتقدمين بيسألوها وإجابتها'; window.scrollTo(0,0);
+    renderTrainingFilters(); renderTraining();
+  }
+  else if(e.view === 'scheduleView'){
+    title = 'مواعيد الدورات'; sub = 'الدفعات الجاية — شهر وشهرين قدام'; window.scrollTo(0,0);
+    renderScheduleFilters(); renderSchedule();
   }
 
   $('headerTitle').textContent = title;

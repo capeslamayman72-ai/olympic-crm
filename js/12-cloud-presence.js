@@ -3,7 +3,7 @@
    فمابنرفعش ملف الحسابات المحلي (اللي فيه كلمات مرور نصية) للسيرفر */
 const ALL_KEYS = ()=> (cloudAuthActive() ? [LEADS_KEY, SECTIONS_KEY, SETTINGS_KEY]
                                          : [LEADS_KEY, ACCOUNTS_KEY, SECTIONS_KEY, SETTINGS_KEY])
-  .concat(allLeads().filter(l=>l.voiceCount>0).map(l=>VOICE_PREFIX + l.id));
+  .concat(allLeads().filter(l=>l.voiceCount>0).map(l=>VOICE_PREFIX + l.id)).concat(EXTRA_KEYS);
 
 /* قواعد الدمج وقت الرفع — من غيرها الرفع بيمسح شغل الأجهزة التانية */
 function pushMergers(){
@@ -22,7 +22,7 @@ function pushMergers(){
       return JSON.stringify(mergeById(r, l));
     };
   });
-  return m;
+  return extraMergers(m);
 }
 
 function renderCloudPanel(){
@@ -271,6 +271,7 @@ async function reloadEverything(){
   accounts = await loadAccounts();
   await loadSections();
   await loadSettings();
+  await loadExtras();
   data = await loadData();
   applyView();
 }

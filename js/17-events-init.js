@@ -307,6 +307,7 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     if(!cloudAuthActive()){
       await loadSections();
       await loadSettings();
+      await loadExtras();
     }
   }catch(e){
     console.error('init failed', e);
