@@ -1,5 +1,5 @@
-/* ================= تقرير أداء السيلز =================
-   لكل سيلز: المكالمات والرسايل والواتساب والمقابلات،
+/* ================= تقرير أداء مسؤولي التسجيل =================
+   لكل مسؤول تسجيل: المكالمات والرسايل والواتساب والمقابلات،
    والحجوزات والإيراد والنقاط والبونص — لأي فترة.
 ==================================================== */
 let repPeriod = '30';
@@ -74,7 +74,7 @@ function buildAgentReport(from, to){
     return y.bookings - x.bookings || y.contacts - x.contacts || y.leadCount - x.leadCount;
   });
 }
-/* تفصيل يوم بيوم لسيلز معيّن */
+/* تفصيل يوم بيوم لمسؤول تسجيل معيّن */
 function buildDailyBreakdown(name, from, to){
   const days = {};
   const keyOf = function(ts){
@@ -163,7 +163,7 @@ function renderDailyBreakdown(name, from, to){
 
 function renderReport(){
   const r = repRange(), from = r[0], to = r[1];
-  /* قائمة السيلز في الفلتر */
+  /* قائمة مسؤولي التسجيل في الفلتر */
   const sel = $('repAgent');
   const keep = sel.value;
   const names = agentNames();
@@ -189,7 +189,7 @@ function renderReport(){
 
   $('repSummary').innerHTML =
     '<div style="font-size:13px;font-weight:800;">' +
-      (only ? 'ملخص: ' + escapeHtml(only) : 'ملخص الفريق (' + active.length + ' سيلز)') + '</div>' +
+      (only ? 'ملخص: ' + escapeHtml(only) : 'ملخص الفريق (' + active.length + ' مسؤول تسجيل)') + '</div>' +
     '<div class="rep-sum-grid">' +
       '<div class="rep-sum-cell"><div class="rep-sum-n">' + T.contacts + '</div><div class="rep-sum-l">إجمالي التواصلات</div></div>' +
       '<div class="rep-sum-cell"><div class="rep-sum-n">' + T.bookings + '</div><div class="rep-sum-l">الحجوزات</div></div>' +
@@ -236,7 +236,7 @@ function exportReportCsv(){
   const rows = buildAgentReport(r[0], r[1]).filter(function(a){ return a.contacts>0 || a.bookings>0; });
   if(!rows.length){ toast('مفيش بيانات في الفترة دي'); return; }
   const cur = settings.currency || 'جنيه';
-  const head = ['السيلز','مكالمات','واتساب','رسائل SMS','مقابلات','إجمالي التواصلات',
+  const head = ['مسؤول التسجيل','مكالمات','واتساب','رسائل SMS','مقابلات','إجمالي التواصلات',
                 'عدد العملاء','تغييرات الحالة','الحجوزات','إيراد الحجوزات ('+cur+')','النقاط','البونص ('+cur+')'];
   const body = rows.map(function(a){
     return [a.name, a.call, a.wa, a.sms, a.visit, a.contacts,
@@ -266,7 +266,7 @@ function exportReportCsv(){
       ]);
     });
   }
-  downloadText(only ? ('تقرير-' + only + '.csv') : 'تقرير-اداء-السيلز.csv',
+  downloadText(only ? ('تقرير-' + only + '.csv') : 'تقرير-اداء-مسؤولي-التسجيل.csv',
                toCsv([head].concat(body)), 'text/csv');
   toast('اتنزّل التقرير ✅');
 }
@@ -316,13 +316,13 @@ function bookedLeads(){
     .filter(l => l.status === 'booked' && !l.enrolledAt)
     .sort((a,b) => (b.bookedAt || b.updatedAt || 0) - (a.bookedAt || a.updatedAt || 0));
 }
-/* التحق بالمعهد: بيخرج من دورة الشغل، وحق السيلز في النقاط والبونص بيفضل محفوظ */
+/* التحق بالمعهد: بيخرج من دورة الشغل، وحق مسؤول التسجيل في النقاط والبونص بيفضل محفوظ */
 async function markEnrolled(id){
   const f = findLead(id); if(!f) return;
   const l = f.lead;
   if(!confirm('تأكيد التحاق «' + (l.name||'') + '» بالمعهد؟\n\n' +
               'هيختفي من قوايم الشغل والتصدير،\n' +
-              'ونقطة السيلز والمبلغ هيفضلوا في التقارير والبونص.')) return;
+              'ونقطة مسؤول التسجيل والمبلغ هيفضلوا في التقارير والبونص.')) return;
   l.enrolledAt = Date.now();
   l.enrolledBy = currentUser.username;
   l.updatedAt = Date.now();
@@ -351,7 +351,7 @@ async function deleteBookingForever(id){
   const l = f.lead;
   const warn = 'حذف «' + (l.name||'') + '» نهائياً من النظام؟\n\n' +
     '⚠️ ده هيمسح كمان:\n' +
-    '• نقطة السيلز (' + (l.bookedBy||'—') + ') من البونص\n' +
+    '• نقطة مسؤول التسجيل (' + (l.bookedBy||'—') + ') من البونص\n' +
     (l.bookingAmount != null ? '• مبلغ ' + money(l.bookingAmount) + ' من تقرير الإيراد\n' : '') +
     '• كل سجل التواصل والملاحظات\n\n' +
     'لو الشخص التحق بالمعهد فعلاً، استخدم «🎓 التحق بالمعهد» بدل الحذف.\n\nتكمّل؟';
@@ -501,7 +501,7 @@ function exportBookingsCsv(){
   const list = filteredBookings();
   if(!list.length){ toast('مفيش حجوزات للتصدير'); return; }
   const cur = settings.currency || 'جنيه';
-  const head = ['الاسم','رقم الهاتف','الدورة','المبلغ (' + cur + ')','السيلز','تاريخ الحجز','اليوم','المحافظة','ملاحظة']
+  const head = ['الاسم','رقم الهاتف','الدورة','المبلغ (' + cur + ')','مسؤول التسجيل','تاريخ الحجز','اليوم','المحافظة','ملاحظة']
     .concat(bkTab === 'enrolled' ? ['تاريخ الالتحاق'] : []);
   const rows = list.map(function(l){
     const d = l.bookedAt ? new Date(l.bookedAt) : null;

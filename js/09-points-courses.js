@@ -84,7 +84,7 @@ function renderPoints(){
 }
 function exportPointsCsv(){
   const rows = computeScores(pointsRange(pointsMode, $('pointsMonth').value));
-  const head = ['الترتيب','السيلز','النقاط','الحجوزات','التواصلات','عدد العملاء','البونص ('+settings.currency+')'];
+  const head = ['الترتيب','مسؤول التسجيل','النقاط','الحجوزات','التواصلات','عدد العملاء','البونص ('+settings.currency+')'];
   const body = rows.map((r,i)=>[i+1, r.name, r.points, r.bookings, r.contacts, r.leadCount, r.bonus]);
   downloadText('نقاط-البونص.csv', toCsv([head, ...body]), 'text/csv');
   toast('اتنزّل الملف ✅');
@@ -126,7 +126,7 @@ function renderResetInfo(){
   wrap.querySelectorAll('[data-cycle]').forEach(function(btn){
     btn.onclick = function(){
       const h = hist[Number(btn.dataset.cycle)];
-      const head = ['السيلز','النقاط','الحجوزات','البونص (' + (h.currency||'جنيه') + ')'];
+      const head = ['مسؤول التسجيل','النقاط','الحجوزات','البونص (' + (h.currency||'جنيه') + ')'];
       const rows = (h.totals||[]).map(t => [t.name, t.points, t.bookings || 0, t.bonus || 0]);
       const stamp = new Date(h.at).toISOString().slice(0,10);
       downloadText('كشف-بونص-' + stamp + '.csv', toCsv([head].concat(rows)), 'text/csv');

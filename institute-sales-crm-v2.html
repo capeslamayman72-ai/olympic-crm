@@ -92,14 +92,14 @@
   <div class="quick-row">
     <button class="quick-btn" id="goChatBtn">
       <span class="chat-badge" id="chatBadge" style="display:none;">0</span>
-      <span class="qi">💬</span>شات الفريق<br><span style="font-weight:500;color:var(--muted);font-size:11px;">تواصل مع كل السيلز</span>
+      <span class="qi">💬</span>شات الفريق<br><span style="font-weight:500;color:var(--muted);font-size:11px;">تواصل مع كل مسؤولي التسجيل</span>
     </button>
     <button class="quick-btn" id="goActivityBtn"><span class="qi">🗂️</span>سجل التواصل<br><span style="font-weight:500;color:var(--muted);font-size:11px;">مين تواصل ومتى وإزاي</span></button>
     <button class="quick-btn" id="goExportHomeBtn"><span class="qi">📤</span>تصدير الأرقام<br><span style="font-weight:500;color:var(--muted);font-size:11px;">فلترة ونسخ وتنزيل</span></button>
     <button class="quick-btn" id="goPointsBtn2"><span class="qi">🏆</span>لوحة الترتيب<br><span style="font-weight:500;color:var(--muted);font-size:11px;">النقاط والبونص</span></button>
     <button class="quick-btn" id="goBookingsBtn"><span class="qi">🧾</span>الحجوزات<br><span style="font-weight:500;color:var(--muted);font-size:11px;">الأسماء والمبالغ</span></button>
     <button class="quick-btn" id="goReportBtn"><span class="qi">📈</span>تقرير الأداء<br><span style="font-weight:500;color:var(--muted);font-size:11px;">مكالمات ورسائل وبونص</span></button>
-    <button class="quick-btn" id="goTrainingBtn"><span class="qi">🎓</span>تدريب السيلز<br><span style="font-weight:500;color:var(--muted);font-size:11px;">الأسئلة وإجاباتها</span></button>
+    <button class="quick-btn" id="goTrainingBtn"><span class="qi">🎓</span>تدريب مسؤولي التسجيل<br><span style="font-weight:500;color:var(--muted);font-size:11px;">الأسئلة وإجاباتها</span></button>
     <button class="quick-btn" id="goScheduleBtn"><span class="qi">📅</span>مواعيد الدورات<br><span style="font-weight:500;color:var(--muted);font-size:11px;">الدفعات الجاية</span></button>
   </div>
   <div class="home-hint">اختر القسم عشان تشوف قائمة المتقدمين وتتابع معاهم</div>
@@ -167,7 +167,7 @@
       </div>
     </div>
     <div class="filter-block">
-      <div class="filter-block-title">السيلز</div>
+      <div class="filter-block-title">مسؤول التسجيل</div>
       <div class="chip-wrap" id="actAgentRow"></div>
     </div>
     <div class="filter-block">
@@ -335,7 +335,7 @@
   </div>
 </div>
 
-<!-- ============ تقرير أداء السيلز ============ -->
+<!-- ============ تقرير أداء مسؤولي التسجيل ============ -->
 <div id="reportView" style="display:none;">
   <div class="toolbar">
     <div class="period-row" id="repPeriodRow">
@@ -424,10 +424,10 @@
 
 <div id="ownerView" style="display:none;">
   <div class="list-wrap" style="padding-top:16px;">
-    <div class="field-label">اسم السيلز (زي ما هيظهر في التقارير)</div>
+    <div class="field-label">اسم مسؤول التسجيل (زي ما هيظهر في التقارير)</div>
     <input class="field-input" id="newSalesUsername" placeholder="مثال: أحمد محمد">
     <div id="newSalesEmailWrap" style="display:none;">
-      <div class="field-label">البريد الإلكتروني للسيلز</div>
+      <div class="field-label">البريد الإلكتروني لمسؤول التسجيل</div>
       <input class="field-input ltr" id="newSalesEmail" type="email" dir="ltr" placeholder="ahmed@example.com">
     </div>
     <button class="btn btn-primary" id="createSalesBtn" style="width:100%;margin-top:10px;">توليد كلمة مرور وإنشاء الحساب</button>
@@ -442,10 +442,10 @@
       </div>
     </div>
 
-    <div class="stats-sub-title">حسابات السيلز الحالية</div>
+    <div class="stats-sub-title">حسابات مسؤولي التسجيل الحالية</div>
     <div id="salesAccountsList"></div>
 
-    <div class="stats-sub-title">ربط أجهزة السيلز (قاعدة بيانات مشتركة)</div>
+    <div class="stats-sub-title">ربط أجهزة مسؤولي التسجيل (قاعدة بيانات مشتركة)</div>
     <div class="filter-block">
       <div id="cloudStatus" style="font-size:12.5px;font-weight:700;padding:9px 11px;border-radius:10px;margin-bottom:10px;"></div>
       <div class="field-label" style="margin-top:0;">Project URL</div>
@@ -612,7 +612,7 @@
     <div class="sheet-title" id="trSheetTitle">إضافة سؤال جديد</div>
     <div class="field-label">السؤال (زي ما المتقدم بيقوله)</div>
     <input class="field-input" id="trQInput" placeholder="مثال: الشهادة معتمدة؟">
-    <div class="field-label">الإجابة اللي السيلز يقولها</div>
+    <div class="field-label">الإجابة اللي مسؤول التسجيل يقولها</div>
     <textarea class="field-input" id="trAInput" rows="6" placeholder="اكتب الإجابة كاملة..."></textarea>
     <div class="field-label">الدورة</div>
     <select class="field-input" id="trSecInput"></select>

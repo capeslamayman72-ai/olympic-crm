@@ -302,7 +302,7 @@ async function renderScheduleImages(){
   $('schedImgAddBtn').style.display = isOwner() ? 'inline-flex' : 'none';
   $('schedImgsBox').style.display = (imgs.length || isOwner()) ? 'block' : 'none';
   if(!imgs.length){
-    wrap.innerHTML = '<div class="si-empty">' + (isOwner() ? 'ارفع صورة الجدول وهتظهر لكل السيلز' : '') + '</div>';
+    wrap.innerHTML = '<div class="si-empty">' + (isOwner() ? 'ارفع صورة الجدول وهتظهر لكل مسؤولي التسجيل' : '') + '</div>';
     return;
   }
   wrap.innerHTML = '';

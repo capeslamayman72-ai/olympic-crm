@@ -31,9 +31,9 @@ function renderExportFilters(){
     $('expGov').innerHTML = '<option value="">كل المحافظات</option>' +
       GOVERNORATES.map(g=>'<option value="'+g+'">'+g+'</option>').join('');
   }
-  /* السيلز */
+  /* مسؤول التسجيل */
   const cur = $('expAgent').value;
-  $('expAgent').innerHTML = '<option value="">كل السيلز</option>' +
+  $('expAgent').innerHTML = '<option value="">كل مسؤولي التسجيل</option>' +
     agentNames().map(n=>'<option value="'+escapeHtml(n)+'">تواصل معاه: '+escapeHtml(n)+'</option>').join('');
   if(cur) $('expAgent').value = cur;
 }
@@ -93,7 +93,7 @@ function buildExportText(leads, format){
   return leads.map(l => (l.name||'') + ' - ' + localPhone(l.phone)).join('\n');
 }
 function exportCsvText(leads){
-  const head = ['الاسم','رقم الهاتف','الرقم الدولي','القسم','الحالة','المحافظة','تاريخ التسجيل','آخر تواصل','السيلز اللي تواصل','طريقة آخر تواصل','عدد التواصلات','آخر ملاحظة'];
+  const head = ['الاسم','رقم الهاتف','الرقم الدولي','القسم','الحالة','المحافظة','تاريخ التسجيل','آخر تواصل','مسؤول التسجيل اللي تواصل','طريقة آخر تواصل','عدد التواصلات','آخر ملاحظة'];
   const rows = leads.map(l=>{
     const lc = lastContactOf(l);
     const nCon = (l.history||[]).filter(h=>!h.deleted && CONTACT_METHODS.includes(h.method)).length;

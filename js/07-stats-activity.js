@@ -157,7 +157,7 @@ function renderActivity(){
     'عدد التواصلات: <b>' + realContacts.length + '</b> — مع <b>' + uniqueLeads.size + '</b> متقدم' +
     (items.length !== realContacts.length ? ' <span style="font-weight:500;color:var(--muted);font-size:12px;">(+'+(items.length-realContacts.length)+' تغيير حالة)</span>' : '');
 
-  /* ملخص لكل سيلز */
+  /* ملخص لكل مسؤول تسجيل */
   const per = {};
   realContacts.forEach(i=>{
     if(!per[i.h.by]) per[i.h.by] = {n:0, leads:new Set(), m:{}};
@@ -218,7 +218,7 @@ function renderActivity(){
 function exportActivityCsv(){
   const items = collectActivity();
   if(!items.length){ toast('مفيش سجلات للتصدير'); return; }
-  const head = ['اسم المتقدم','رقم الهاتف','القسم','السيلز','طريقة التواصل','التاريخ','اليوم','الوقت','ملاحظة'];
+  const head = ['اسم المتقدم','رقم الهاتف','القسم','مسؤول التسجيل','طريقة التواصل','التاريخ','اليوم','الوقت','ملاحظة'];
   const rows = items.map(({h, lead})=>{
     const d = new Date(h.at);
     return [

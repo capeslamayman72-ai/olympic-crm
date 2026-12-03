@@ -47,7 +47,7 @@ function applyView(){
   }
   else if(e.view === 'importView'){ title = 'استيراد أرقام'; sub = 'إضافة دفعة أرقام لقسم معيّن'; renderImport(); }
   else if(e.view === 'reportView'){
-    title = 'تقرير أداء السيلز';
+    title = 'تقرير أداء مسؤولي التسجيل';
     sub = 'مكالمات ورسائل وحجوزات وبونص لكل فرد';
     renderReport();
   }
@@ -58,13 +58,13 @@ function applyView(){
   }
   else if(e.view === 'chatView'){
     title = 'شات الفريق';
-    sub = chatAvailable() ? 'رسايل بتوصل لكل السيلز' : 'محتاج قاعدة البيانات المشتركة';
+    sub = chatAvailable() ? 'رسايل بتوصل لكل مسؤولي التسجيل' : 'محتاج قاعدة البيانات المشتركة';
     openChat();
   }
   else if(e.view === 'pointsView'){
     title = 'لوحة الترتيب والبونص'; sub = 'نقطة لكل حجز تكمّله مع العميل';
     $('pointsRules').innerHTML =
-      'النقاط بتتحسب للسيلز اللي يكمّل مع المتقدم لحد ما يحوّل حالته لـ «تم الحجز».<br>' +
+      'النقاط بتتحسب لمسؤول التسجيل اللي يكمّل مع المتقدم لحد ما يحوّل حالته لـ «تم الحجز».<br>' +
       'كل حجز مكتمل = <b>' + (settings.pointsPerBooking||1) + '</b> نقطة' +
       (settings.pointValue ? ' — النقطة = <b>' + settings.pointValue + '</b> ' + escapeHtml(settings.currency) : '') +
       (settings.pointsResetAt ? '<br><span style="color:var(--gold);font-weight:700;">الدورة الحالية بدأت ' + fmtDateTime(settings.pointsResetAt) + '</span>' : '');
@@ -81,7 +81,7 @@ function applyView(){
   }
 
   if(e.view === 'trainingView'){
-    title = 'تدريب السيلز'; sub = 'الأسئلة اللي المتقدمين بيسألوها وإجابتها'; window.scrollTo(0,0);
+    title = 'تدريب مسؤولي التسجيل'; sub = 'الأسئلة اللي المتقدمين بيسألوها وإجابتها'; window.scrollTo(0,0);
     renderTrainingFilters(); renderTraining();
   }
   else if(e.view === 'scheduleView'){
@@ -124,7 +124,7 @@ async function renderCloudAccounts(){
     '</div>';
   cloudProfiles.forEach(p=>{
     const isMe = CloudAuth.profile && p.id === CloudAuth.profile.id;
-    const roleLabel = p.role === 'owner' ? '👑 مالك' : (p.role === 'disabled' ? '🚫 موقوف' : '👤 سيلز');
+    const roleLabel = p.role === 'owner' ? '👑 مالك' : (p.role === 'disabled' ? '🚫 موقوف' : '👤 مسؤول تسجيل');
     const row = document.createElement('div');
     row.className = 'account-row';
     row.innerHTML =
@@ -255,7 +255,7 @@ async function deleteTeamMember(p){
 async function createCloudSalesAccount(){
   const name  = $('newSalesUsername').value.trim();
   const email = $('newSalesEmail').value.trim().toLowerCase();
-  if(!name){ toast('اكتب اسم السيلز'); return; }
+  if(!name){ toast('اكتب اسم مسؤول التسجيل'); return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ toast('البريد الإلكتروني مش صحيح'); return; }
   const password = genPassword(10);
   const btn = $('createSalesBtn');
@@ -271,7 +271,7 @@ async function createCloudSalesAccount(){
     await CloudAuth.createUser(email, password, name);
     const box = $('newAccountResult');
     box.style.display = 'block';
-    box.innerHTML = 'اتعمل الحساب بنجاح. ابعت البيانات دي للسيلز:' +
+    box.innerHTML = 'اتعمل الحساب بنجاح. ابعت البيانات دي لمسؤول التسجيل:' +
       '<br><span class="ltr">' + escapeHtml(email) + '</span>' +
       '<div class="pass-box ltr">' + escapeHtml(password) + '</div>' +
       '<div style="display:flex;gap:8px;margin-top:10px;">' +
@@ -313,7 +313,7 @@ function renderSalesAccounts(){
   wrap.innerHTML = '';
   const list = accounts.sales || [];
   if(list.length === 0){
-    wrap.innerHTML = '<div class="empty-state" style="padding:24px 10px;"><p>لسه معملتش أي حساب سيلز. أضف أول حساب من فوق.</p></div>';
+    wrap.innerHTML = '<div class="empty-state" style="padding:24px 10px;"><p>لسه معملتش أي حساب مسؤول تسجيل. أضف أول حساب من فوق.</p></div>';
     return;
   }
   list.forEach(a=>{
@@ -344,7 +344,7 @@ function renderSalesAccounts(){
 async function createSalesAccount(){
   if(cloudAuthActive()) return await createCloudSalesAccount();
   const username = $('newSalesUsername').value.trim();
-  if(!username){ toast('اكتب اسم مستخدم للسيلز الجديد'); return; }
+  if(!username){ toast('اكتب اسم مستخدم لمسؤول التسجيل الجديد'); return; }
   if(accounts.owner && accounts.owner.username === username){ toast('الاسم ده مستخدم لحساب المالك'); return; }
   if((accounts.sales||[]).some(a=>a.username===username)){ toast('اسم المستخدم ده موجود بالفعل'); return; }
   const password = genPassword(6);
@@ -354,7 +354,7 @@ async function createSalesAccount(){
   $('newSalesUsername').value = '';
   const box = $('newAccountResult');
   box.style.display = 'block';
-  box.innerHTML = 'اتعمل الحساب بنجاح. ابعت البيانات دي للسيلز:<br><span class="ltr">' + escapeHtml(username) + '</span><div class="pass-box ltr">' + escapeHtml(password) + '</div>';
+  box.innerHTML = 'اتعمل الحساب بنجاح. ابعت البيانات دي لمسؤول التسجيل:<br><span class="ltr">' + escapeHtml(username) + '</span><div class="pass-box ltr">' + escapeHtml(password) + '</div>';
   renderSalesAccounts();
 }
 

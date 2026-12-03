@@ -59,7 +59,7 @@ const CloudAuth = {
     }
     return this.profile;
   },
-  /* المالك بيعمل حساب للسيلز — من غير ما يخرج هو من حسابه،
+  /* المالك بيعمل حساب لمسؤول التسجيل — من غير ما يخرج هو من حسابه،
      لأن التوكنات محفوظة عندنا مش في مكتبة خارجية */
   async createUser(email, password, username){
     const myToken = this.session ? this.session.access_token : null;
@@ -171,7 +171,7 @@ Store.setTokenRefresher(()=> CloudAuth.refreshSession());
 function cloudAuthActive(){ return Store.hasCloudConfig(); }
 
 /* رابط إنشاء حساب المالك بيظهر بس لما تفتح الصفحة بـ ?setup=1
-   — أو بالضغط المطوّل على الشعار. عشان السيلز ما يشوفوش كلام تجهيز
+   — أو بالضغط المطوّل على الشعار. عشان مسؤولي التسجيل ما يشوفوش كلام تجهيز
    ملهمش دعوة بيه. */
 function setupModeOn(){
   try{ return new URLSearchParams(location.search).has('setup'); }catch(e){ return false; }
@@ -323,7 +323,7 @@ async function afterLogin(user){
   currentUser = user;
   $('loginView').style.display = 'none';
   $('appTopbar').style.display = 'block';
-  $('userBarText').textContent = (user.role==='owner' ? '👑 المالك' : '👤 السيلز') + ' — ' + user.username;
+  $('userBarText').textContent = (user.role==='owner' ? '👑 المالك' : '👤 مسؤول التسجيل') + ' — ' + user.username;
   $('ownerPanelBtn').style.display = user.role==='owner' ? 'inline-flex' : 'none';
   $('myPassBtn').style.display = cloudAuthActive() ? 'inline-flex' : 'none';
   $('soundBtn').textContent = soundOn ? '🔊' : '🔇';
