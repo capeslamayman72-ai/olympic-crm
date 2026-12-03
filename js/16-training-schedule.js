@@ -22,6 +22,7 @@ async function loadList(key){
 async function loadExtras(){
   trainingRecords = await loadList(TRAINING_KEY);
   scheduleRecords = await loadList(SCHEDULE_KEY);
+  await loadSchedImgIndex();
 }
 /* حفظ مع دمج — نفس طريقة الدورات عشان ما نمسحش تعديلات جهاز تاني */
 async function saveList(key, records){
@@ -78,6 +79,7 @@ function renderTrainingFilters(){
 }
 function renderTraining(){
   $('trainingAddBtn').style.display = isOwner() ? 'block' : 'none';
+  $('trainingBulkBtn').style.display = isOwner() ? 'block' : 'none';
   const q = normAr($('trainingSearch').value || '');
   let items = liveTraining();
   if(trainingFilter !== 'all') items = items.filter(x => (x.sec||'') === trainingFilter);
@@ -221,6 +223,8 @@ function scheduleMessage(x){
 }
 function renderSchedule(){
   $('schedAddBtn').style.display = isOwner() ? 'block' : 'none';
+  $('schedBulkBtn').style.display = isOwner() ? 'block' : 'none';
+  renderScheduleImages();
   const [from, to] = scheduleWindow();
   const past = scheduleRange === 'past';
   let items = liveSchedule().filter(x=>{

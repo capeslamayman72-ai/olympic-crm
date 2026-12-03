@@ -1,5 +1,5 @@
 /* Service Worker — يخلي البرنامج يفتح من غير نت ويبقى قابل للتثبيت كتطبيق أندرويد */
-const CACHE = 'olympic-crm-v5';
+const CACHE = 'olympic-crm-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -22,6 +22,7 @@ const ASSETS = [
   './js/14-session-chat.js',
   './js/15-backup-refresh.js',
   './js/16-training-schedule.js',
+  './js/16b-import-images.js',
   './js/17-events-init.js',
   './logo.png',
   './manifest.json',

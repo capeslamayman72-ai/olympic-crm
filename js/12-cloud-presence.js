@@ -3,7 +3,7 @@
    فمابنرفعش ملف الحسابات المحلي (اللي فيه كلمات مرور نصية) للسيرفر */
 const ALL_KEYS = ()=> (cloudAuthActive() ? [LEADS_KEY, SECTIONS_KEY, SETTINGS_KEY]
                                          : [LEADS_KEY, ACCOUNTS_KEY, SECTIONS_KEY, SETTINGS_KEY])
-  .concat(allLeads().filter(l=>l.voiceCount>0).map(l=>VOICE_PREFIX + l.id)).concat(EXTRA_KEYS);
+  .concat(allLeads().filter(l=>l.voiceCount>0).map(l=>VOICE_PREFIX + l.id)).concat(EXTRA_KEYS).concat(liveSchedImgs().map(x=>SCHEDIMG_PREFIX + x.id));
 
 /* قواعد الدمج وقت الرفع — من غيرها الرفع بيمسح شغل الأجهزة التانية */
 function pushMergers(){

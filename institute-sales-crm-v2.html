@@ -279,7 +279,10 @@
     <div class="filter-row" id="trainingFilterRow"></div>
   </div>
   <div class="list-wrap">
-    <button class="btn btn-primary" id="trainingAddBtn" style="display:none;width:100%;margin-bottom:12px;">＋ إضافة سؤال</button>
+    <div class="ts-btn-row">
+      <button class="btn btn-primary" id="trainingAddBtn" style="display:none;">＋ إضافة سؤال</button>
+      <button class="btn btn-gold" id="trainingBulkBtn" style="display:none;">📥 إضافة مجموعة أسئلة</button>
+    </div>
     <div class="stats-total" id="trainingCount"></div>
     <div id="trainingList"></div>
   </div>
@@ -297,7 +300,18 @@
     <select class="field-input" id="schedSecFilter" style="margin-bottom:10px;"></select>
   </div>
   <div class="list-wrap">
-    <button class="btn btn-primary" id="schedAddBtn" style="display:none;width:100%;margin-bottom:12px;">＋ إضافة ميعاد</button>
+    <div class="si-box" id="schedImgsBox" style="display:none;">
+      <div class="si-head">
+        <span>🖼️ صور الجدول</span>
+        <button class="btn btn-ghost btn-sm ts-mini" id="schedImgAddBtn" style="display:none;">＋ رفع صورة</button>
+        <input type="file" id="schedImgFile" accept="image/*" style="display:none;">
+      </div>
+      <div class="si-list" id="schedImgs"></div>
+    </div>
+    <div class="ts-btn-row">
+      <button class="btn btn-primary" id="schedAddBtn" style="display:none;">＋ إضافة ميعاد</button>
+      <button class="btn btn-gold" id="schedBulkBtn" style="display:none;">📥 استيراد جدول</button>
+    </div>
     <div class="stats-total" id="schedCount"></div>
     <div id="schedList"></div>
   </div>
@@ -639,6 +653,28 @@
   </div>
 </div>
 
+<!-- إضافة مجموعة مرة واحدة (أسئلة / مواعيد) — للمالك -->
+<div class="overlay" id="bulkOverlay">
+  <div class="sheet" style="max-width:560px;">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="bulkTitle">📥 إضافة مجموعة</div>
+    <div class="bulk-hint" id="bulkHint"></div>
+    <div class="ts-btn-row" style="margin-top:10px;">
+      <button class="btn btn-ghost btn-sm" id="bulkFileBtn">📂 رفع ملف Excel / CSV</button>
+      <button class="btn btn-ghost btn-sm" id="bulkTplBtn">⬇️ تنزيل نموذج فاضي</button>
+    </div>
+    <input type="file" id="bulkFile" accept=".xlsx,.xls,.csv,.txt" style="display:none;">
+    <div class="bulk-file" id="bulkFileName"></div>
+    <div class="field-label">أو الصق هنا</div>
+    <textarea class="field-input" id="bulkText" rows="7"></textarea>
+    <div id="bulkPreview"></div>
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" id="bulkCancelBtn">إلغاء</button>
+      <button class="btn btn-primary" id="bulkSaveBtn" disabled>إضافة</button>
+    </div>
+  </div>
+</div>
+
 <div id="celebrate">
   <div class="celebrate-card">
     <div class="celebrate-emoji">🏆</div>
@@ -744,6 +780,7 @@
 <script src="js/14-session-chat.js"></script>
 <script src="js/15-backup-refresh.js"></script>
 <script src="js/16-training-schedule.js"></script>
+<script src="js/16b-import-images.js"></script>
 <script src="js/17-events-init.js"></script>
 </body>
 </html>
